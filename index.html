@@ -4,6 +4,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#2438D6">
 <meta name="mobile-web-app-capable" content="yes">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </head><body>
 <title>Jolt</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -11,6 +15,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@500;700;800&display=swap">
 <style>
+/* Page-to-page cross-fade, like the rest of the site. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 /* Layout: one full-screen canvas plays the games; DOM screens sit over it for menus only.
    Single committed look (an arcade cabinet in cobalt and sunflower), so no light/dark split. */
 :root {
@@ -46,6 +53,14 @@ html, body {
   box-sizing: border-box; touch-action: pan-y;
 }
 .screen.dim { background: rgba(22, 35, 143, .78); }
+/* Back to theedwinng.com/workshop, on the title screen only (never over a game). */
+.backlink {
+  position: absolute; z-index: 1; left: max(12px, env(safe-area-inset-left, 0px)); top: calc(12px + env(safe-area-inset-top, 0px));
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px;
+  background: rgba(27, 21, 48, .35); color: var(--paper); font: 700 14px var(--body); text-decoration: none;
+}
+.backlink:hover, .backlink:focus-visible { background: rgba(27, 21, 48, .6); }
+#title { padding-top: calc(68px + env(safe-area-inset-top, 0px)); }
 .wrap { margin-block: auto; width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .wrap.narrow { max-width: 360px; }
 
@@ -166,6 +181,7 @@ h3 { font-family: var(--body); font-weight: 800; font-size: 13px; letter-spacing
 <canvas id="stage" aria-label="Jolt game screen"></canvas>
 
 <section id="title" class="screen" aria-label="Title">
+  <a class="backlink" href="https://www.theedwinng.com/workshop/" aria-label="Back to the Workshop"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Workshop</a>
   <div class="wrap">
     <h1 class="mark" aria-label="Jolt"><span>J</span><span>O</span><span>L</span><span>T</span></h1>
     <p class="tag">Tiny games, four seconds each. Your phone is the controller.</p>
@@ -6484,7 +6500,7 @@ function robotTop(g, s) {
 // DOM screens over the canvas: title, permissions, practice, results, pause, sensor check, and the Run's
 // map (drawn by RunMap), shop, rest stop and end-of-run screen.
 // Set FULL_URL once the sensor-enabled copy is hosted (GitHub Pages), so the Artifact can link to it.
-const FULL_URL = 'https://theedwinng.github.io/workshop/jolt/';
+const FULL_URL = 'https://www.theedwinng.com/workshop/jolt/';
 
 const UI = (() => {
   const $ = (id) => document.getElementById(id);
